@@ -1,0 +1,7 @@
+POST  http://10.64.135.145:3000/api/v1/users
+Content-Type: application/json
+
+{
+    "email":"florian@gmail.com",
+    "password":"florianmaze"
+}

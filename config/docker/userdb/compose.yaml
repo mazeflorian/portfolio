@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    container_name: user-db 
+    restart: always
+    env_file:
+      - .user.env
+    volumes:
+      - ./servers.json:/pgadmin4/servers.json
+    gui-db:
+      image: elestio/pgadmin 
+      restart: always
+      env_file:
+        - .user.env
+      depends_on:
+        - db
+      Volumes:
+        - ./data:/var/lib/postgresql/data

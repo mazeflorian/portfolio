@@ -1,0 +1,8 @@
+# DHCP Serveur:
+ports:
+    client:
+    serveur:
+pools:
+    vlan_marketing: 10
+    vlan_accounts: 20
+    vlan_direction: 30 

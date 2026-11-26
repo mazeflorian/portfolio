@@ -1,0 +1,29 @@
+services: 
+  gui:
+    container_name: database_graphic_user_interface
+    image: adminer
+    restart: always #if the service falls it'll restarts
+    ports: #the left side of the mapping represents your machine 
+      - "8080:8080"
+  
+  db:
+    container_name: database_server
+    image: mysql
+    restart: always
+    volumes: # the volume will allow the data to persist
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    env_file:
+      - .db.env #the service needs for the root user to have a password 
+                #so i tell it to check the .db.env file to find it 
+  
+  monitor: #this sevice will help us surpervise the infrastructure 
+    container_name: monitor_graphic_user_interface
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+
+
+volumes:
+  mysql_data: # declaration of a named volume 
